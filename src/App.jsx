@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import PaymentForm from './components/PaymentForm.jsx';
 import PaymentsTable from './components/PaymentsTable.jsx';
+import ExtensionBanner from './components/ExtensionBanner.jsx';
 import ReportSidebar from './components/ReportSidebar.jsx';
 import {Readme} from "./components/Readme.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
@@ -54,7 +55,7 @@ function App() {
             </a>
 
             <div className='flex-1 flex items-center justify-center py-8 w-full'>
-                <div className='w-full max-w-4xl'>
+                <div className='w-full max-w-4xl xl:max-w-6xl'>
                     <header className='mb-6 flex items-center justify-between gap-4 separator border-b pb-5'>
                         <div>
                             <h1 className='page-title'>
@@ -79,15 +80,20 @@ function App() {
                             <Readme/>
                         </main>
 
-                        <ReportSidebar
-                            payments={payments}
-                            reportYear={report.year}
-                            reportMonth={report.month}
-                            yearAdjustment={yearAdjustment}
-                            onReportYearChange={setReportYear}
-                            onReportMonthChange={setReportMonth}
-                            onYearAdjustmentChange={setYearAdjustment}
-                        />
+                        <div className='side-pair'>
+                            <ReportSidebar
+                                payments={payments}
+                                reportYear={report.year}
+                                reportMonth={report.month}
+                                yearAdjustment={yearAdjustment}
+                                onReportYearChange={setReportYear}
+                                onReportMonthChange={setReportMonth}
+                                onYearAdjustmentChange={setYearAdjustment}
+                            />
+                            <div className='side-pair-banner'>
+                                <ExtensionBanner />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

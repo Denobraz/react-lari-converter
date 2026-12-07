@@ -255,4 +255,146 @@
   .text-muted {
     color: var(--label);
   }
+
+  .side-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .extension-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: #fff;
+    background: var(--apple-blue);
+  }
+
+  .extension-banner:hover {
+    opacity: 0.92;
+  }
+
+  :root[data-theme="light"] .extension-banner {
+    color: #000;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+
+  :root[data-theme="light"] .extension-banner-list {
+    color: #6e6e73;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .extension-banner {
+      color: #000;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    :root:not([data-theme="dark"]) .extension-banner-list {
+      color: #6e6e73;
+    }
+  }
+
+  .extension-banner-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.95;
+  }
+
+  .extension-banner-kicker img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 2px;
+    box-sizing: content-box;
+  }
+
+  .extension-banner-title {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .extension-banner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .extension-banner-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .extension-banner-list li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+  }
+
+  .extension-banner-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .extension-banner-arrow {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  @media (min-width: 640px) {
+    .side-pair {
+      display: grid;
+      grid-template-columns: 16rem 16rem;
+      width: auto;
+      align-items: stretch;
+    }
+
+    .side-pair-banner {
+      position: relative;
+    }
+
+    .extension-banner {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .side-pair {
+      position: sticky;
+      top: 20px;
+    }
+  }
 }

@@ -77,7 +77,7 @@ export default function ReportSidebar({
 
     return (
         <aside
-            className='lg:w-64 shrink-0 card lg:sticky lg:top-5 lg:self-start'
+            className='card w-full sm:w-64 shrink-0'
             aria-label='Отчётный период и итоги'
         >
             <h2 className='section-title mb-3'>Период</h2>
